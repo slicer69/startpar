@@ -53,6 +53,7 @@
 #include <time.h>
 #include <fcntl.h>
 #include <errno.h>
+#include <stdbool.h>
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -92,7 +93,6 @@
        __result; }))
 #endif
 
-typedef enum _boolean {false, true} boolean;
 extern char *optarg;
 extern int optind;
 
@@ -106,7 +106,7 @@ static struct {
 } sz;
 static sig_atomic_t wzok;
 static char *arg;
-static boolean isstart;
+static bool isstart;
 static struct sigaction sa;
 static struct timeval glastio;
 static struct timeval now;
@@ -333,7 +333,7 @@ void writebuf(struct prg *p)
   glastio = now;
 }
 
-static int checksystem(const int par, const boolean start, const boolean limit)
+static int checksystem(const int par, const bool start, const bool limit)
 {
   const      int pg_size       = sysconf(_SC_PAGESIZE);
   #ifdef __FreeBSD__
@@ -388,12 +388,12 @@ static int checksystem(const int par, const boolean start, const boolean limit)
     return newpar;
 }
 
-static inline int checklimit(const int par, const boolean start)
+static inline int checklimit(const int par, const bool start)
 {
   return checksystem(par, start, true);
 }
 
-static inline int checkpar(const int par, const boolean start)
+static inline int checkpar(const int par, const bool start)
 {
   return checksystem(par, start, false);
 }
@@ -486,8 +486,10 @@ void run(struct prg *p)
   if (p->fd <= 0)
     {
       p->fd = 0;
+      #ifndef __FreeBSD__
       perror("getpt");
       fprintf(stderr, "could not get pty for %s\n", p->name);
+      #endif
     }
   else if ((m = ptsname(p->fd)) == 0 || grantpt(p->fd) || unlockpt(p->fd))
     {

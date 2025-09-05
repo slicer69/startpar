@@ -1,3 +1,12 @@
+startpar 0.67
+===============
+
+* Supress warnings and keep going on FreeBSD when /proc filesystem is not available.
+
+* Fix compiler error with GCC 15 which prevents use of internal "boolean" type.
+  Patch provided by Mark Hindley.
+
+
 startpar 0.66
 ===============
 

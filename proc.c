@@ -78,7 +78,9 @@ int read_proc(unsigned long int * const prcs_run, unsigned long int * const prcs
     *prcs_blked = 0;
 
     if ((stat = fopen("/proc/stat", "r")) == (FILE*)0) {
+        #ifndef __FreeBSD__
 	fprintf(stderr, "ERROR: could not open /proc/stat: %s\n", strerror(errno));
+        #endif
 	return 1;
     }
 
