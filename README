@@ -1,6 +1,9 @@
 startpar
 ========
 
+This repository ha migrated to Codeberg: https://codeberg.org/thejessesmith/startpar
+
+
 This program starts runlevel scripts (or programs) in parallel. 
 
 The program can be built and installed on most systems that have
